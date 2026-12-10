@@ -512,6 +512,12 @@ a:hover, a:active, a:focus {
   100% { transform: translateX(-50%); } 
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  html { scroll-behavior: auto; }
+}
+
 #employment .service-thumb:hover {
   transform: translateY(-8px);
   box-shadow: var(--neon-glow);
